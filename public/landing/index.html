@@ -120,6 +120,18 @@
   #faq.bg-band { --g-screen: 100svh; display: block; padding-top: var(--padt); padding-bottom: calc(var(--padb) + var(--bar)) !important; }
   .close__word { line-height: 1; overflow: visible; }
 </style>
+<style id="tone-60-30-10">
+/* 60-30-10: the ground (--bg) holds ~60%, ink, surface and the dark band ~30%, the accent ~10%:
+   one headline phrase, the buttons, links, one full accent band and the closing word. */
+.hl { color: var(--p-accent); }
+.footer--dark .hl, .ground-inverse .hl { color: color-mix(in oklab, var(--p-accent) 58%, #fff); background: none; }
+.link { color: var(--p-accent); }
+.ground-brand .link { color: var(--ink); }
+.footer--dark .close__word { color: color-mix(in oklab, var(--p-accent) 58%, #fff); }
+.ground-brand .btn--primary { box-shadow: none; }
+.close__word { font-size: clamp(44px, 7.2vw, 112px); line-height: 1; white-space: normal; overflow-wrap: anywhere; }
+.footer--dark .link, .ground-inverse .link { color: var(--ink); }
+</style>
 </head>
 <body>
 <!-- type: software
@@ -150,11 +162,11 @@
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-6">
           <p class="hero-notice"><b>0</b> floating-point drift · verified realized savings</p>
-          <h1 id="hero-h">SaaS and AI spend intelligence with decimal math</h1>
+          <h1 id="hero-h">SaaS and AI spend intelligence with <span class="hl">decimal math</span></h1>
           <p class="hero__lead">Trim normalizes subscriptions, vendor invoices, and AI token billing into true run rates. Recommendations move through a strict approval lifecycle so projected savings are never claimed prematurely.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/dashboard">Open console<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary" href="/recommendations">Inspect recommendations</a>
+            <a class="btn btn--secondary" href="/dashboard">Inspect recommendations</a>
           </div>
           <dl class="hero-facts">
             <div><dt>Math engine</dt><dd>Exact Decimal.js precision</dd></div>
@@ -248,7 +260,7 @@
     </div>
   </section>
 
-  <section class="section" id="statement" aria-labelledby="statement-h">
+  <section class="section ground-brand" id="statement" aria-labelledby="statement-h">
     <div class="wrap statement-box">
       <div class="statement-row">
         <h2 id="statement-h" class="mo-lt__type">Every recommendation states its calculation assumptions</h2>
@@ -398,7 +410,7 @@
       <h2 id="close-h" class="close__word">Audit your SaaS and AI spend</h2>
       <div class="btn-row">
         <a class="btn btn--primary" href="/dashboard">Open console<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-        <a class="btn btn--secondary" href="/recommendations">Inspect recommendations</a>
+        <a class="btn btn--secondary" href="/dashboard">Inspect recommendations</a>
       </div>
     </div>
     <div class="span-12 closing__links">
@@ -411,13 +423,13 @@
           <p class="t-label">Navigation</p>
           <ul class="footer__list">
             <li><a href="/dashboard">Spend Console</a></li>
-            <li><a href="/recommendations">Savings Engine</a></li>
-            <li><a href="/invoices">Invoice Ingestion</a></li>
+            <li><a href="/dashboard">Savings Engine</a></li>
+            <li><a href="/dashboard">Invoice Ingestion</a></li>
           </ul>
         </div>
         <div class="span-4">
-          <p class="t-label">Contact</p>
-          <p class="footer__contact">Trim Technologies, Financial District<br>finance@trim.example</p>
+          <p class="t-label">Product</p>
+          <p class="footer__contact"><a class="link" href="/dashboard">Open the app</a></p>
         </div>
       </div>
     </div>
@@ -429,10 +441,10 @@
 
 <nav class="actionbar" aria-label="Quick actions">
   <a class="btn btn--primary" href="/dashboard">Open console</a>
-  <a class="btn btn--secondary" href="/recommendations">Savings</a>
+  <a class="btn btn--secondary" href="/dashboard">Savings</a>
 </nav>
 
-<script src="/assets/motion/motion.js"></script>
-<script src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/system.js"></script>
 </body>
 </html>
